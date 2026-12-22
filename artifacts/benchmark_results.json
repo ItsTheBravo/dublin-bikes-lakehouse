@@ -1,0 +1,132 @@
+{
+  "generated_at_utc": "2026-12-22T15:49:28Z",
+  "question": "How often were 12 commuter stations empty or full at peak times from January to June 2026?",
+  "result_rows": 24,
+  "result_columns": 7,
+  "rounds": 8,
+  "order": [
+    [
+      "gzipped_csv",
+      "bronze_delta_raw_text",
+      "silver_delta_by_month",
+      "silver_delta_liquid_clustered"
+    ],
+    [
+      "bronze_delta_raw_text",
+      "silver_delta_by_month",
+      "silver_delta_liquid_clustered",
+      "gzipped_csv"
+    ],
+    [
+      "silver_delta_by_month",
+      "silver_delta_liquid_clustered",
+      "gzipped_csv",
+      "bronze_delta_raw_text"
+    ],
+    [
+      "silver_delta_liquid_clustered",
+      "gzipped_csv",
+      "bronze_delta_raw_text",
+      "silver_delta_by_month"
+    ],
+    [
+      "gzipped_csv",
+      "bronze_delta_raw_text",
+      "silver_delta_by_month",
+      "silver_delta_liquid_clustered"
+    ],
+    [
+      "bronze_delta_raw_text",
+      "silver_delta_by_month",
+      "silver_delta_liquid_clustered",
+      "gzipped_csv"
+    ],
+    [
+      "silver_delta_by_month",
+      "silver_delta_liquid_clustered",
+      "gzipped_csv",
+      "bronze_delta_raw_text"
+    ],
+    [
+      "silver_delta_liquid_clustered",
+      "gzipped_csv",
+      "bronze_delta_raw_text",
+      "silver_delta_by_month"
+    ]
+  ],
+  "layouts": {
+    "gzipped_csv": {
+      "files": 6,
+      "bytes": 17036998,
+      "seconds": [
+        2.4551,
+        2.5271,
+        2.4585,
+        2.4817,
+        2.6567,
+        2.709,
+        2.5357,
+        2.3964
+      ],
+      "median_seconds": 2.5044,
+      "min_seconds": 2.3964,
+      "max_seconds": 2.709
+    },
+    "bronze_delta_raw_text": {
+      "files": 12,
+      "bytes": 26622752,
+      "seconds": [
+        1.047,
+        1.0889,
+        1.0375,
+        1.1518,
+        1.0707,
+        1.0553,
+        1.0093,
+        0.977
+      ],
+      "median_seconds": 1.0511,
+      "min_seconds": 0.977,
+      "max_seconds": 1.1518
+    },
+    "silver_delta_by_month": {
+      "files": 12,
+      "bytes": 53528996,
+      "seconds": [
+        0.6081,
+        0.6248,
+        0.592,
+        0.7699,
+        0.5819,
+        0.5816,
+        0.704,
+        0.5809
+      ],
+      "median_seconds": 0.6,
+      "min_seconds": 0.5809,
+      "max_seconds": 0.7699
+    },
+    "silver_delta_liquid_clustered": {
+      "files": 16,
+      "bytes": 56079457,
+      "seconds": [
+        0.6051,
+        0.636,
+        0.625,
+        0.6395,
+        0.6357,
+        0.6006,
+        0.6074,
+        0.6272
+      ],
+      "median_seconds": 0.6261,
+      "min_seconds": 0.6006,
+      "max_seconds": 0.6395
+    }
+  },
+  "times_faster_than_csv": {
+    "bronze_delta_raw_text": 2.4,
+    "silver_delta_by_month": 4.2,
+    "silver_delta_liquid_clustered": 4.0
+  }
+}

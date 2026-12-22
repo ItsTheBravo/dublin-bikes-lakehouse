@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dublin-bikes-lakehouse"
+version = "1.0.0"
+description = "Which Dublin Bikes stations run empty or full at commuter times? A PySpark and Delta Lake pipeline on Databricks."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [{ name = "ItsTheBravo" }]
+dependencies = [
+  "pyspark>=4.0,<4.2",
+  "delta-spark>=4.0,<4.2",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "ruff>=0.8",
+  "requests>=2.31",
+  "databricks-sdk>=0.40",
+  "matplotlib>=3.9",
+  "duckdb>=1.1",
+  "pillow>=10.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]

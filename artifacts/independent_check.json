@@ -1,0 +1,68 @@
+{
+  "databricks_run": "2026-12-22T15:48:22Z",
+  "rows_compared": 232,
+  "figures_compared": 2552,
+  "different": 0,
+  "figures": [
+    "working_days",
+    "readings",
+    "observed_minutes",
+    "pct_time_empty",
+    "pct_time_full",
+    "pct_readings_empty",
+    "pct_readings_full",
+    "empty_spells",
+    "median_empty_spell_minutes",
+    "full_spells",
+    "median_full_spell_minutes"
+  ],
+  "readings_followed_by_another_within_15_minutes_pct": 99.96,
+  "average_minutes_a_reading_covers_at_peaks": {
+    "stuck": 8.16,
+    "not_stuck": 6.63
+  },
+  "file_clock_when_benson_street_is_half_way_to_its_morning_high": {
+    "winter": "07:55",
+    "summer": "07:05"
+  },
+  "working_days_with_no_readings": {
+    "AM_PEAK": [
+      "2025-07-03",
+      "2025-07-07",
+      "2025-07-29",
+      "2026-01-26",
+      "2026-01-27",
+      "2026-01-28",
+      "2026-01-29",
+      "2026-01-30",
+      "2026-02-03",
+      "2026-02-04",
+      "2026-02-05"
+    ],
+    "PM_PEAK": [
+      "2026-01-26",
+      "2026-01-27",
+      "2026-01-28",
+      "2026-01-29",
+      "2026-01-30",
+      "2026-02-03",
+      "2026-02-04"
+    ]
+  },
+  "if_a_reading_could_hold_for_other_limits": {
+    "15": {
+      "grangegorman_morning_empty_median_minutes": 735.0,
+      "heuston_station_evening_full_median_minutes": 760.0
+    },
+    "10": {
+      "largest_change_in_a_share_points": 0.23,
+      "grangegorman_morning_empty_median_minutes": 427.5,
+      "heuston_station_evening_full_median_minutes": 115.0
+    },
+    "30": {
+      "largest_change_in_a_share_points": 0.05,
+      "grangegorman_morning_empty_median_minutes": 755.0,
+      "heuston_station_evening_full_median_minutes": 762.5
+    }
+  }
+}

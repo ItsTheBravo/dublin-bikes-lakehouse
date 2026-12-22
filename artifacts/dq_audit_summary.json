@@ -1,0 +1,100 @@
+{
+  "generated_at_utc": "2026-12-22T15:47:55Z",
+  "silver_table": "workspace.dublin_bikes.silver_station_status",
+  "quarantine_table": "workspace.dublin_bikes.silver_quarantine_station_status",
+  "dq_metrics_table": "workspace.dublin_bikes.silver_dq_metrics",
+  "silver_rows": 7145532,
+  "quarantined_rows": 174,
+  "duplicates_removed": 0,
+  "delta_check_constraints_enforced": [
+    "chk_station_id_positive",
+    "chk_capacity_positive",
+    "chk_non_negative_counts",
+    "chk_dock_conservation",
+    "chk_dublin_hour_range"
+  ],
+  "liquid_clustering_columns": [
+    "station_id",
+    "report_date"
+  ],
+  "elapsed_seconds": 61.92,
+  "expectations": [
+    {
+      "run_ts_utc": "2026-12-22T15:47:08Z",
+      "expectation_id": "EXP_01_VALID_KEYS_AND_TIMESTAMP",
+      "layer": "SILVER",
+      "severity": "QUARANTINE",
+      "rule_description": "station_id > 0 and reported_ts_utc parsed cleanly as a non-null UTC instant",
+      "evaluated_rows": 7145706,
+      "failed_rows": 0,
+      "pass_rate": 1.0,
+      "passed": true
+    },
+    {
+      "run_ts_utc": "2026-12-22T15:47:08Z",
+      "expectation_id": "EXP_02_NON_NEGATIVE_AVAILABILITY",
+      "layer": "SILVER",
+      "severity": "QUARANTINE",
+      "rule_description": "num_bikes_available >= 0 and num_docks_available >= 0",
+      "evaluated_rows": 7145706,
+      "failed_rows": 0,
+      "pass_rate": 1.0,
+      "passed": true
+    },
+    {
+      "run_ts_utc": "2026-12-22T15:47:08Z",
+      "expectation_id": "EXP_03_POSITIVE_CAPACITY",
+      "layer": "SILVER",
+      "severity": "QUARANTINE",
+      "rule_description": "station physical dock capacity > 0",
+      "evaluated_rows": 7145706,
+      "failed_rows": 0,
+      "pass_rate": 1.0,
+      "passed": true
+    },
+    {
+      "run_ts_utc": "2026-12-22T15:47:08Z",
+      "expectation_id": "EXP_04_DOCK_CONSERVATION_BOUND",
+      "layer": "SILVER",
+      "severity": "QUARANTINE",
+      "rule_description": "available bikes <= capacity, available docks <= capacity, and bikes + docks <= capacity",
+      "evaluated_rows": 7145706,
+      "failed_rows": 174,
+      "pass_rate": 0.99997565,
+      "passed": true
+    },
+    {
+      "run_ts_utc": "2026-12-22T15:47:08Z",
+      "expectation_id": "EXP_05_DUBLIN_COORDINATE_BOUNDS",
+      "layer": "SILVER",
+      "severity": "QUARANTINE",
+      "rule_description": "station GPS coordinates fall within Greater Dublin bounding box (53.25..53.45, -6.40..-6.15)",
+      "evaluated_rows": 7145706,
+      "failed_rows": 0,
+      "pass_rate": 1.0,
+      "passed": true
+    },
+    {
+      "run_ts_utc": "2026-12-22T15:47:08Z",
+      "expectation_id": "EXP_06_UNIQUE_STATION_TIMESTAMP_GRAIN",
+      "layer": "SILVER",
+      "severity": "CRITICAL",
+      "rule_description": "(station_id, reported_ts_utc) unique in Silver (0 upstream duplicates removed)",
+      "evaluated_rows": 7145532,
+      "failed_rows": 0,
+      "pass_rate": 1.0,
+      "passed": true
+    },
+    {
+      "run_ts_utc": "2026-12-22T15:47:08Z",
+      "expectation_id": "EXP_07_QUARANTINE_RATE_CIRCUIT_BREAKER",
+      "layer": "SILVER",
+      "severity": "CRITICAL",
+      "rule_description": "Total quarantined row share (0.0024%) must stay <= 1.00% and total_rows > 0",
+      "evaluated_rows": 7145706,
+      "failed_rows": 174,
+      "pass_rate": 0.99997565,
+      "passed": true
+    }
+  ]
+}

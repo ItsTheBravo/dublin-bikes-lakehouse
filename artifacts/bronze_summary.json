@@ -1,0 +1,8 @@
+{
+  "stations_table": "workspace.dublin_bikes.bronze_stations",
+  "stations_rows": 110,
+  "status_table": "workspace.dublin_bikes.bronze_station_status",
+  "status_rows": 7145706,
+  "distinct_months": 12,
+  "elapsed_seconds": 38.62
+}

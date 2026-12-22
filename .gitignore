@@ -1,0 +1,20 @@
+# Secrets & credentials (NEVER commit)
+.env
+.env.*
+!.env.example
+.databrickscfg
+
+# Local virtual environments & caches
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.pyc
+
+# Raw & local Spark/Delta data artifacts
+data/raw/
+data/local_lakehouse/
+spark-warehouse/
+metastore_db/
+derby.log
